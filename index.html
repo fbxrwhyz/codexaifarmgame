@@ -14,6 +14,7 @@
     user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;
   }
   canvas {display:block}
+  [hidden] {display:none !important}
   .pixel {image-rendering:pixelated}
   #meadow,#birds {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
   #scenery {position:absolute; inset:0; overflow:hidden; z-index:-1}
@@ -58,7 +59,7 @@
   #effects {position:absolute; pointer-events:none; width:120%; height:120%; top:-10%; left:-10%}
   .guide {
     --paper:#fff2cd; --shine:#ffce78; --low:#ca7739;
-    display:flex; flex-direction:column; justify-content:space-between; padding:2.45cqw 2.85cqw 2.2cqw;
+    display:flex; flex-direction:column; justify-content:space-between; padding:2.2cqw 2.35cqw 2.05cqw;
   }
   .guide::after {
     box-shadow:inset 0 0 0 var(--p) #ffcc79,inset 0 0 0 calc(2*var(--p)) #d78643,
@@ -70,17 +71,103 @@
     clip-path:polygon(0 38%,78% 38%,78% 19%,84% 19%,84% 0,94% 0,94% 19%,100% 19%,100% 81%,94% 81%,94% 100%,84% 100%,84% 81%,78% 81%,78% 62%,0 62%);
   }
   h2::after {transform:scaleX(-1)}
-  ul {padding:0; margin:0; list-style:none}
-  li {display:flex; gap:1.35cqw; align-items:center; height:7.9cqw}
-  .tool {width:5.7cqw; height:5.7cqw; flex:none}
-  .line {display:flex; align-items:center; gap:1cqw; font-size:2cqw; line-height:1.35; font-weight:800; margin-bottom:.3cqw}
-  .delta {display:flex; align-items:center; gap:.32cqw; font-size:1.8cqw; line-height:1; font-family:Consolas,monospace; color:#b94a27}
-  .plus {color:#43803c}
-  .delta canvas {width:1.85cqw; height:1.85cqw}
-  p {margin:0; font-size:1.57cqw; line-height:1.5; color:#825338; font-weight:550; white-space:nowrap}
-  .growth {text-align:center; padding-top:1.55cqw; border-top:.23cqw dashed #dcb075}
-  #stages {width:22cqw; margin:0 auto .86cqw}
-  .growth p {font-size:1.49cqw; font-weight:600}
+  #shopBtn {
+    --paper:#ffdb79; --shine:#fff1a4; --low:#eca044;
+    height:6.65cqw; min-width:15cqw; padding:0 1.45cqw; display:flex;
+    align-items:center; justify-content:center; gap:.9cqw; font-size:2.35cqw; font-weight:900;
+    white-space:nowrap;
+  }
+  #shopBtn canvas {width:4.65cqw}
+  #seeds {display:grid; gap:.28cqw}
+  .seed-option,.can-option {
+    display:flex; align-items:center; white-space:nowrap;
+    border:.23cqw solid transparent; border-radius:.8cqw; font-weight:800;
+  }
+  .seed-option {width:100%; height:5.93cqw; text-align:left; padding:0 .85cqw; gap:.96cqw; font-size:1.97cqw}
+  .seed-option canvas {width:4.65cqw; aspect-ratio:1}
+  .seed-option small {font-size:1.42cqw; color:#825338; font-weight:600}
+  .seed-option b {margin-left:auto; font:900 1.96cqw/1 Consolas,monospace; color:#704727}
+  .seed-option[aria-pressed=true],.can-option[aria-pressed=true] {
+    background:#d5ec96; color:#354e1e; border-color:#6b903b;
+    box-shadow:inset 0 .22cqw #f1ffb7, inset 0 -.22cqw #b3d470;
+  }
+  .seed-option[aria-pressed=true] b,.seed-option[aria-pressed=true] small {color:#466227}
+  .cans {display:grid; grid-template-columns:1fr 1fr; gap:.7cqw; padding-top:1.1cqw; border-top:.23cqw dashed #dcb075}
+  .can-option {height:6.65cqw; gap:.54cqw; justify-content:center; border-color:#cb9454; background:#ffe4a7; font-size:1.52cqw}
+  .can-option canvas {width:4.3cqw; flex:none}
+  .can-option small {display:block; font-size:1.36cqw; margin-top:.15cqw; font-weight:700}
+  .can-option[data-locked=true] {background:#efdab3; color:#805535}
+  #hints {text-align:center; font-size:1.51cqw; line-height:1.52; color:#765034; font-weight:600; white-space:nowrap}
+  #hintTop {display:block; color:#57321e; font-size:1.62cqw}
+  .guide button:focus-visible,.market button:focus-visible {outline:3px solid #2377ab; outline-offset:1px}
+  .guide button:hover,.market button:hover {filter:brightness(1.04)}
+  .seed-option[aria-pressed=false]:hover {background:#f8deb0}
+  .seed-option:active,.can-option:active,.market button:active {filter:brightness(.95); transform:translateY(1px)}
+  .seed-option:disabled,.can-option:disabled {cursor:default}
+  dialog {
+    padding:0; border:0; background:none; width:min(94vw,570px); max-width:none;
+    max-height:94vh; max-height:94dvh; margin:auto; color:inherit; overflow:auto;
+    overscroll-behavior:contain; scrollbar-width:thin; border-radius:16px;
+    box-shadow:0 6px #754524,0 14px 30px #341d175c;
+  }
+  dialog::backdrop {background:#2a251685}
+  body:has(dialog[open]) {overflow:hidden}
+  .market {
+    background:#fff2cd; border:4px solid #57351f; border-radius:16px; padding:20px 24px;
+    box-shadow:inset 0 0 0 4px #ffcc79,inset 0 0 0 8px #d78643,inset 0 0 0 10px #8c4d26;
+    font-weight:700; font-size:16px;
+  }
+  .market-head,.balance,.market-row,.market-row h3,.buy,.market-foot,.amounts,.market-title {
+    display:flex; align-items:center;
+  }
+  .market-head {gap:14px; margin:0 0 12px}
+  .market-title {font-size:23px; gap:9px; font-weight:900; margin:0}
+  .market-title canvas {width:43px}
+  .balance {margin-left:auto; gap:6px; font-size:21px; font-weight:900}
+  .balance canvas {width:28px}
+  .market button {font-weight:800}
+  .close-shop,.amounts button,.leave,.buy {
+    background:#ffda87; border:2px solid #8c5227; border-radius:7px;
+    box-shadow:0 2px #8c5227, inset 0 2px #fff3bf;
+  }
+  .close-shop {height:33px; width:33px; line-height:22px; font-size:22px}
+  .amounts {gap:6px; font-size:14px; padding:8px 10px; background:#f5dca7; border-radius:8px}
+  .amounts span {margin-right:auto}
+  .amounts button {min-width:54px; height:30px; font-size:14px; padding:0 8px; background:#fff5d7}
+  .amounts button[aria-pressed=true],.leave {color:#304d21; background:#bde37a; border-color:#547431; box-shadow:0 2px #547431,inset 0 2px #eaffaf}
+  .market-row {gap:13px; padding:10px 2px; border-bottom:2px dashed #edcd92; min-height:70px}
+  .market-row > canvas {width:50px; height:50px}
+  .market-row h3 {margin:0 0 3px; font-size:18px; gap:10px}
+  .market-row small,.detail {font-size:13px; color:#84552f; margin:0; font-weight:600}
+  .market-row small {font-size:12px; color:#547431}
+  .buy {margin-left:auto; min-width:118px; height:40px; background:#ffbf50; justify-content:center; gap:5px}
+  .buy canvas {width:20px}
+  .buy[data-short=true] {background:#f4d7a2; color:#875c3a}
+  .buy:disabled {cursor:default; color:#45652b; border-color:#739543; background:#deeca9; box-shadow:0 2px #739543}
+  #refund {margin-top:9px; padding:8px; border-radius:6px; background:#f8dca2; font-size:13px; text-align:center}
+  #returnCan {color:#75411e; margin-left:4px; text-decoration:underline; padding:4px}
+  .market-foot {gap:8px; justify-content:space-between; margin-top:14px}
+  #receipt {font-size:14px; line-height:1.5; color:#476a23}
+  #receipt[data-error=true] {color:#ad3b20}
+  .leave {min-width:106px; padding:7px; flex-shrink:0}
+  @media(max-width:515px) {
+    .market {padding:16px 14px; font-size:14px}
+    .market-head {gap:8px}
+    .market-title {font-size:18px; gap:6px}
+    .market-title canvas,.market-row > canvas {width:34px; height:34px}
+    .balance {font-size:17px; gap:3px}
+    .balance canvas {width:21px}
+    .close-shop {height:29px; width:29px}
+    .market-row {gap:6px; padding:8px 0; min-height:62px}
+    .market-row h3 {font-size:15px; gap:5px}
+    .market-row small,.detail {font-size:11px}
+    .buy {min-width:80px; font-size:14px; gap:3px; height:36px}
+    .buy canvas {width:15px}
+    .amounts {padding:7px; gap:4px; font-size:12px}
+    .amounts button {min-width:41px; font-size:12px; padding:0 5px}
+    #receipt {font-size:12px}
+    .leave {min-width:80px}
+  }
   #sleep {
     --paper:#ffbd49; --shine:#ffec91; --low:#e88b29;
     gap:1.15cqw; font-size:2.5cqw; font-weight:900;
@@ -97,29 +184,32 @@
     .page {padding:16px 0 26px}
     main {width:min(93vw,570px)}
     header {height:auto; display:grid; grid-template-columns:27cqw 26cqw 1fr 11cqw; row-gap:4cqw; column-gap:2cqw; margin-bottom:3cqw}
-    h1 {width:57cqw; grid-column:1/4}
     #audioBtn {grid-column:4; grid-row:1; width:11cqw; height:11cqw}
     #audioBtn canvas {width:6cqw; height:6cqw}
     .stat {height:11.7cqw; padding:0; font-size:4cqw; gap:1.7cqw}
-    .stat b {font-size:5.5cqw}
+    .stat b {font-size:4.9cqw}
     .stat canvas {width:7cqw; height:7cqw}
     .play {display:flex; flex-direction:column; gap:4.5cqw}
-    #sleep {position:absolute; right:0; top:18.25cqw; height:11.7cqw; width:43cqw; font-size:4.5cqw; gap:2cqw}
+    #sleep {position:absolute; right:0; top:17.25cqw; height:11.7cqw; width:43cqw; font-size:4.5cqw; gap:2cqw}
     #sleep canvas {height:7.5cqw; width:7.5cqw}
     kbd {display:none}
-    .guide {padding:5cqw 6cqw; gap:2cqw}
-    h2 {font-size:4.8cqw; gap:2.5cqw}
+    h1 {width:53cqw; grid-column:1/3}
+    #shopBtn {grid-column:3; grid-row:1; height:11cqw; width:26cqw; gap:1.4cqw; font-size:4cqw; justify-self:end}
+    #shopBtn canvas {width:7cqw}
+    .guide {padding:4.8cqw 4.5cqw; gap:2.4cqw}
+    h2 {font-size:4.4cqw; gap:2.5cqw}
     h2::before,h2::after {width:12cqw; height:2cqw}
-    ul {display:grid; grid-template-columns:1fr 1fr; gap:3cqw 1.5cqw; padding:1.5cqw 0}
-    li {height:auto; gap:1.6cqw}
-    .tool {width:10cqw; height:10cqw}
-    .line {font-size:4cqw; gap:1.5cqw}
-    .delta {font-size:3.7cqw}
-    .delta canvas {height:3.8cqw; width:3.8cqw}
-    p {font-size:2.98cqw}
-    .growth {display:flex; justify-content:center; align-items:center; gap:4cqw; padding-top:3cqw; border-width:2px}
-    #stages {margin:0; width:33cqw}
-    .growth p {font-size:3.15cqw}
+    #seeds {grid-template-columns:repeat(5,1fr); gap:.7cqw}
+    .seed-option {flex-direction:column; height:auto; padding:1.4cqw .2cqw 1.6cqw; font-size:3.55cqw; gap:.8cqw; border-width:2px; border-radius:1.6cqw}
+    .seed-option canvas {width:11cqw}
+    .seed-option small {display:none}
+    .seed-option b {margin:0; font-size:3.6cqw}
+    .cans {gap:2cqw; padding-top:2.5cqw; border-width:2px}
+    .can-option {height:12cqw; gap:3cqw; font-size:3.6cqw; line-height:1.2; border-radius:1.6cqw; border-width:2px}
+    .can-option small {font-size:3.1cqw; margin-top:.4cqw}
+    .can-option canvas {width:9.5cqw}
+    #hints {font-size:3.4cqw}
+    #hintTop {font-size:3.65cqw}
   }
   main {position:relative}
 </style>
@@ -140,6 +230,7 @@
       <div class="frame stat money" aria-label="金币">
         <canvas class="pixel" data-icon="coin" aria-hidden="true"></canvas><b id="gold">50</b>
       </div>
+      <button type="button" class="frame" id="shopBtn" aria-haspopup="dialog"><canvas class="pixel" data-icon="shop" aria-hidden="true"></canvas>商店</button>
       <button type="button" class="frame" id="audioBtn" aria-label="音效" aria-pressed="true" title="关闭音效"><canvas class="pixel" data-icon="speaker" aria-hidden="true"></canvas></button>
     </header>
     <div class="play">
@@ -147,22 +238,20 @@
         <canvas id="field" width="600" height="600" tabindex="0" aria-label="10 行 10 列农田。点击格子耕种，也可用方向键选格，回车操作，空格结束今天。" aria-describedby="help">请使用支持 Canvas 2D 的浏览器打开游戏。</canvas>
         <canvas id="effects" aria-hidden="true"></canvas>
       </div>
-      <section class="frame guide" id="help">
-        <h2>种植指南</h2>
-        <ul>
-          <li><canvas class="pixel tool" data-icon="hoe" aria-hidden="true"></canvas>
-            <div><div class="line">锄地</div><p>点击空地翻土</p></div></li>
-          <li><canvas class="pixel tool" data-icon="seed" aria-hidden="true"></canvas>
-            <div><div class="line">播种<span class="delta"><canvas class="pixel" data-icon="coin" aria-label="金币"></canvas>−10</span></div><p>点击已锄好的地</p></div></li>
-          <li><canvas class="pixel tool" data-icon="can" aria-hidden="true"></canvas>
-            <div><div class="line">浇水</div><p>点击作物，蓝框表示已浇</p></div></li>
-          <li><canvas class="pixel tool" data-icon="basket" aria-hidden="true"></canvas>
-            <div><div class="line">收获<span class="delta plus"><canvas class="pixel" data-icon="coin" aria-label="金币"></canvas>+30</span></div><p>点击第 3 阶段作物</p></div></li>
-        </ul>
-        <div class="growth">
-          <canvas id="stages" class="pixel" width="110" height="28" aria-label="作物从第 1 阶段生长到第 3 阶段"></canvas>
-          <p>浇水后过夜，作物长大一阶</p>
+      <section class="frame guide" id="help" aria-label="种子和花洒">
+        <h2>种子背包</h2>
+        <div id="seeds" role="group" aria-label="选择播种的种子"></div>
+        <div class="cans" role="group" aria-label="切换花洒">
+          <button type="button" class="can-option" id="smallCan" aria-pressed="true">
+            <canvas class="pixel" data-icon="can" aria-hidden="true"></canvas>
+            <span>普通花洒<small>1 × 1</small></span>
+          </button>
+          <button type="button" class="can-option" id="bigCan" aria-pressed="false" data-locked="true">
+            <canvas class="pixel" data-icon="large" aria-hidden="true"></canvas>
+            <span>大花洒<small id="bigLabel">去购买</small></span>
+          </button>
         </div>
+        <div id="hints"><strong id="hintTop">先到商店购买种子</strong><span id="hintBottom">点击空地锄地，再点一次播种</span></div>
       </section>
       <button type="button" class="frame" id="sleep" aria-keyshortcuts="Space">
         <canvas class="pixel" data-icon="moon" aria-hidden="true"></canvas>结束今天<kbd>空格</kbd>
@@ -171,6 +260,32 @@
     <div id="status" class="sr" role="status" aria-live="polite"></div>
   </main>
 </div>
+<dialog id="shop" aria-labelledby="marketTitle">
+  <section class="market">
+    <div class="market-head">
+      <div role="heading" aria-level="2" class="market-title" id="marketTitle">
+        <canvas class="pixel" data-icon="shop" aria-hidden="true"></canvas>农场商店
+      </div>
+      <div class="balance"><canvas class="pixel" data-icon="coin" aria-label="金币"></canvas><b id="shopGold">50</b></div>
+      <button type="button" class="close-shop" id="closeShop" autofocus aria-label="关闭商店">×</button>
+    </div>
+    <div class="amounts" role="group" aria-label="每次购买种子数量">
+      <span>每次购买</span>
+      <button type="button" data-amount="1" aria-pressed="true">1 粒</button>
+      <button type="button" data-amount="5" aria-pressed="false">5 粒</button>
+      <button type="button" data-amount="10" aria-pressed="false">10 粒</button>
+    </div>
+    <div id="wares"></div>
+    <div id="refund" hidden>
+      <span>种子用完了，金币也不够买种子。</span>
+      <button type="button" id="returnCan">退回大花洒，返还 100 金币</button>
+    </div>
+    <div class="market-foot">
+      <div id="receipt" role="status" aria-live="polite"></div>
+      <button type="button" class="leave" id="back">返回农田</button>
+    </div>
+  </section>
+</dialog>
 <script>
 'use strict';
 (() => {
@@ -307,6 +422,122 @@ const icons={
 icons.mute=icons.speaker.map((row,i)=>row.slice(0,9)+([
   '','','','..##...##','..#R#.#R#','...#R#R#','....#R#','...#R#R#','..#R#.#R#','..##...##'
 ][i]||''));
+// 作物、商店和工具使用同一套调色板。成熟图也用于种子背包和商品列表。
+Object.assign(palette,{
+  L:'#e3f79a', M:'#a8db50', f:'#f8ffe5', v:'#b2d38b', V:'#80ab64',
+  i:'#d4edf1', I:'#82adc0', k:'#714022', q:'#a25f34', T:'#f7bc69', j:'#b46c2b',
+  m:'#29724a', e:'#40a969', E:'#8ae9ae'
+});
+Object.assign(icons,{
+  shop:[
+    '...################...', '..#tttttttttttttttt#..','..#bbhhhhhhhhhhhhbb#..',
+    '..#RRPWWWPPPPWWWPRR#..','.#RRPWWWWRRRRWWWWPRR#.','.#RRRWWWfRRRRfWWWRRR#.',
+    '#PRRRWWWWRRRRWWWWRRRP#','#RRRRiiiiRRRRiiiiRRRR#','#pprrIIIIprrpIIIIrrpp#',
+    '.####b##b####b##b####.','..#t#hhhhhhhhhhhh#t#..','..#B#ggg..YY.OOOO#B#..',
+    '..#B#GlG.RRY.OyyO#B#..','..#B#GggRRRYYOOOr#B#..','.####################.',
+    '.#tttttttttttttttttt#.','..#bbbbbbbbbbbbbbbb#..','..#BbtBBBBBBBBBBtbB#..',
+    '..#BbtBBbBBBBbBBtbB#..','..#bbhbbbbbbbbbbhbb#..','..##################..'
+  ],
+  large:[
+    '.........########......','........#YYyyyyyy#.....','.......#Wyo######y#....',
+    '.......#Yo#.....#y#....','..###..#############...','.#tYy##llEEEeeeeeeg###.',
+    '#tYYy#EEmmmmmmmmmme#Ey#','#YYy##mmmmmmmmmmmmm##Y#',
+    '.#o#i#YYYYYYYYYYYYy#.oy#','..##E#EEEeeeeeeeeeg#.oy#',
+    '...#e#EeeeeYYeeeeeg##y#','...#e#EeeeYWWYeeeem#y#.',
+    '....#eEeeeeYYeeeeem##..','....#mEeeeeeeeeeeem#...',
+    '.....#egggggggggggm#...', '.....#YYyyyyyyyyyyo#...','......#############....'
+  ],
+  cabbage:[
+    '.......ddddd.......','.....ddllLLLdd.....','....dLlLLfLLlld....',
+    '...dMlLffLLLllMd...','..dGMlLLffLLLLMGd..','..dGMMLLffLLLMMGd..',
+    '.dGMMvLLffLLvMMGGd.','dGllGMvLffLvMMGllGd','dMllGGMvffvMGGGlMGd',
+    'dGMllGGMffMGGGlMGgd','dglMLvGMffMGvLMGggd','.dGMMLvLffLvLMMGgd.',
+    '.dgGGvffWWfffvGggd.','..dgVvffWWffvVggd..','...dVvffWWffvVgd...',
+    '....dviffWfivVd....','.....dviifivVd.....','......ddvvvdd......','........ddd........'
+  ],
+  radish:[
+    '.............dd.....','............dMGd.dd.','..........dddMGddMGd',
+    '.........dMGdMGdMGgd','.........dGMGMGMggd.','..........dgGGMGdd..',
+    '.......dddddgGGgGggd','......dMLLLvVdgggdd.','.....dLfffffvddddd..',
+    '....#fffffffiV#.....','....#fffWffiiI#.....','...#fffWffiii#......',
+    '...#fffiiffiI#......','..#fffiiffii#.......','..#fffffiiI#........',
+    '..#fffiii##.........','..#fiiiI#...........','.#fii###............',
+    '.#ii#...............','.#i#................','..#.................'
+  ],
+  corn:[
+    '........##.##......','........#y#o#......','.......##oo##......',
+    '......#YWYWYy#.....','.....#WYYyYYYy#....','.....#yyoyyoyy#....',
+    '.....#WYYyYYyyo#...','....d#YYYyYYyyo#...', '.dd.d#yyoyyoyyo#dd.',
+    '.dMdd#YWWyYYyy#dGd.','..dMG#YYYyYYY#dMMd.', '..dMMG#yoyyo#dMGgd.',
+    '..dgMMG#YYy#dMMGgd.','...dgGMG#y#dMlGgd..','...dgGMGgdGMlMGgd..',
+    '....dgGMgGMlMGgd...','.....dgGGMlMGgd....','......dgGMGggd.....',
+    '.......dGGggd......','........dggd.......','.........dd........'
+  ],
+  potato:[
+    '.......ddd.........','....dddlMGd..ddd...','...dMlGdMGdddlMGd..',
+    '...dgGMGdgGMGMGgd..','....ddgggGgggddd...','......##dgdd#####..',
+    '....##TT##k#tTTTB#.','...#TttTBB#TtTjBBB#','..#TttTjTBb#TBBBBb#',
+    '..#tTTTTBBB#BBjBbb#','.#TtTjTBBBb#bbbjj#.',
+    '.#TTTTBBBb#kkkk##..','.#TjBBjBB#TttTTB#..','.#TBBBBbb#tTjTBBB#.',
+    '.#BBBBbb#TTTBBBBb#.', '..#bbbjk#TBBjBBbb#.','...####.#BBbbbbb#..',
+    '.........#######...'
+  ]
+});
+
+// 每个品种从播种当天开始独立计龄。每次浇水后过夜增加一天。
+const crops={
+  cabbage:{name:'白菜',price:10,days:3,value:20},
+  radish: {name:'白萝卜',price:15,days:4,value:30},
+  carrot: {name:'胡萝卜',price:20,days:4,value:40},
+  corn:   {name:'玉米',price:25,days:5,value:50},
+  potato: {name:'土豆',price:30,days:5,value:60}
+};
+const seedlings={
+  cabbage:[
+    ['ddd..dd','dMlddMd','dgMGGgd','.ddvdd.','...d...'],
+    ['....ddd....','...dLlMd...','.dddlLMddd.','dMlldLdGlMd','dglMGvGMGgd','.dgLMvMLgd.','..dgfvfgd..','...ddvdd...'],
+    ['.....ddddd.....','....dLLlLLd....','...dMLLffLMd...','..dGMlLffllGd..',
+     '.ddGMvLffLvGdd.','dMMdGlvffvlGdMd','dGlMdGvffvGdMgd','dglMMdvffdMMGgd',
+     '.dGGvLfffLvGgd.','..dgvvfffvvggd.','...ddvfffvdd...','.....ddvdd.....']
+  ],
+  radish:[
+    ['...dd..','dddlGd.','dGMlGdd','.dgGGMd','..dvd..','...d...'],
+    ['....dd....','...dMlddd.','.dddMGdlGd','dMlGGMGgd.','.dggMGdd..','...dvgd...','...dfd....','....d.....'],
+    ['.....dd....','....dMGd.dd','..dddMGddGd','.dMldMGGMgd','.dGMGlGGdd.','..ddgggdd..',
+     '...dLLvVd..','...dfWivd..','...dfiid...','...dvid....','....dd.....'],
+    ['.......dd...','......dlGddd','...dddlMGdGd','..dMlGMGGMgd','..dgGGlGggd.','...ddgGGdd..',
+     '...dMLLvd...','..dffffivd..','..#fWffii#..','..#fffiiI#..','..#ffiii#...','...#iiI#....','....###.....']
+  ],
+  carrot:[
+    ['.d..dd.','dGddGd.','.dGgGdd','..dgGgd','...#o#.','....#..'],
+    ['..d..d....','.dGddld.d.','..dGdGddGd','.ddGGgGgd.','dGGMgGdd..','.dddggd...','...#yo#...','....##....'],
+    ['.....d...d..','.d..dld.dGd.','dGddMGddGd..','.dGdGgGgd.dd','..dgGGMGdGgd','.dddgggGgd..','....#yOo#...','....#yro#...','.....#o#....','......#.....'],
+    ['.....dd....d..','..d.dMld..dGd.','.dGddGGdddGd..','..dgGgGdGMgdd.','.dddGglGMggMGd','dGMGggMGgGgdd.',
+     '.dddgGGgdd....','...#yYyOoo#...','...#yOOOrO#...','...#OOrOOo#...','....#Ooro#....','.....#ro#.....','......##......']
+  ],
+  corn:[
+    ['...dd.','..dMd.','dddGd.','dGdGd.','.dgGdd','..dgd.'],
+    ['.....dd..','....dMd..','dd.dMGd..','dMddGgddd','dgMGgdlGd','.dgGGMgd.','..dgGdd..','...dgd...'],
+    ['.....dd.....','....dMGd....','.....dGd....','ddd..dGdddd.','dMGdddGdMld.','.dGMGdGMGd..','..ddggGgd.dd',
+     '....dGGddMGd','..dddgGMggd.','...ddgGdd...','....dggd....'],
+    ['......dd......','.....dlGd.....','....dGGMd.....','......dGd..ddd','..ddddGgd.dMGd','..dMMGdGddMGd.',
+     '...dggdGMGgd..','dd...dGGgdd...','dMdd.dGGd.ddd.','.dMGddGGddMGd.','..dggGGGMggd..','....ddGGdd....','.....dgGd.....'],
+    ['.......#o#......','.......#y#......','...ddd.dgdd.ddd.','...dMGddGddMGgd.','....dggGGMggd...',
+     '..dd..dGGddd....','..dMd.dG#yy#.dd.','..dGGddG#YydMGd.','...dgGdG#yyMGgd.','.ddd.dgGdMGggd..',
+     '.dMMddGGGMddd...','..dggGGGGd..ddd.','....ddgGGddMGgd.','.....dgGGgggd...','......dGGd......','......dggd......']
+  ],
+  potato:[
+    ['dd...dd','dGdddGd','.dGgGd.','..dgd..','..#B#..','...#...'],
+    ['....dd...','.dddGldd.','dMGdGGGMd','dgGdggggd','.ddgGdd..','..dggd...','...dgd...'],
+    ['....ddd.....','...dMlGd.dd.','.dddGGGddMGd','dMlGdggdGggd','dgMGdGGGddd.',
+     '.ddggGGddMGd','..dGgGgGGggd','...ddggddd..','....dgd.....'],
+    ['.....ddd......','..dddMlGd.ddd.','.dMMdGMgdGlMGd','.dgggddgGggggd','..ddggGgGddd..',
+     'dddMGggGddMGdd','dMGggdGGdMGggd','dgggGgGGgggdd.','.ddggggggdd...','...dddggd.....','.....dgd......'],
+    ['......ddd.......','...dddGlGd.ddd..','..dMMdGMgdGlMGd.','..dgggddggggggd.','...ddggGgGddd...',
+     '.dddMGgWWgdMGdd.','dMGggdWYYWdMGggd','dgggGgGWWggggdd.','.ddgggggggdd....','..dddggggggddd..',
+     '..dMMGgdggGMgd..','...dddggggddd...','.....#tT#B#.....','......##.#......']
+  ]
+};
 function drawIcon(canvas,name) {
   const pic=icons[name], n=Math.max(pic.length,...pic.map(s=>s.length));
   canvas.width=canvas.height=n;
@@ -351,10 +582,14 @@ drawTitle();
 
 // 农田。每格 24 像素，四周各留 4 像素土边。
 const N=10, TILE=24, PAD=4, SIZE=N*TILE+2*PAD;
-const PLANT_COST=10, HARVEST_VALUE=30, RIPE=3;
-const soil=()=>({tilled:false,stage:0,watered:false});
+const CAN_PRICE=100;
+const soil=()=>({tilled:false,kind:null,age:0,watered:false});
 const cells=Array.from({length:N*N},soil);
+const stock=Object.fromEntries(Object.keys(crops).map(k=>[k,0]));
 let gold=50, day=1, hover=-1, selected=-1;
+let active='cabbage', ownsLarge=false, useLarge=false, amount=1;
+const ripe=c=>!!c.kind && c.age>=crops[c.kind].days;
+const shop=$('shop');
 const field=$('field'), fc=context(field), fx=$('effects'), ec=context(fx);
 const board=makeCanvas(SIZE,SIZE), bc=context(board);
 const xy=i=>[PAD+i%N*TILE, PAD+Math.floor(i/N)*TILE];
@@ -387,32 +622,206 @@ function star(ctx,x,y){
   box(ctx,'#ffab14',x-1,y-1,3,3);
   box(ctx,'#ffed46',x-2,y,5,1); box(ctx,'#ffed46',x,y-3,1,7);box(ctx,'#fffde2',x,y,1,1);
 }
-function crop(ctx,x,y,stage){
-  const side=[0,7,11,15][stage], a=x+Math.floor((24-side)/2), b=y+Math.ceil((24-side)/2)+1;
-  box(ctx,'#532e1c99',a-1,b+side-1,side+2,3);
-  box(ctx,'#244a24',a,b,side,side);
-  box(ctx,'#379342',a+1,b+1,side-2,side-2);
-  box(ctx,stage===RIPE?'#8dd734':'#78c838',a+1,b+1,side-3,side-3);
-  box(ctx,'#c2f055',a+1,b+1,side-3,1);
-  box(ctx,'#b0e641',a+1,b+2,1,side-4);
-  if(stage>1){
-    box(ctx,'#5bb334',a+side-4,b+side-5,2,3);
-    box(ctx,'#5bb334',a+3,b+side-3,side-5);
-    box(ctx,'#dcf983',a+2,b+2,2,2);
-    pixels(ctx,['ggg..ggg','gllgglGg','.gGggGg.','..gggg..'],x+8,b-3);
-  }
-  if(stage===RIPE){star(ctx,x+20,y+5);star(ctx,x+3,y+17)}
+
+// 背包与商店共用作物数据，种子只在购买时收费。
+const slots={}, rows={};
+function makeSlot(key){
+  const item=crops[key], button=document.createElement('button');
+  button.className='seed-option';button.type='button';
+  button.innerHTML='<canvas class="pixel" aria-hidden="true"></canvas><span>'+item.name+
+    '</span><small>'+item.days+' 天</small><b></b>';
+  button.title=item.name+'种子 · '+item.days+' 天成熟 · 收获 '+item.value+' 金币';
+  drawIcon(button.querySelector('canvas'),key);
+  button.addEventListener('click',()=>{
+    active=key;syncInventory();playSound('on');
+    $('status').textContent='已选择'+item.name+'种子，库存 '+stock[key]+' 粒';
+  });
+  $('seeds').append(button);
+  slots[key]={button,num:button.querySelector('b')};
 }
-function drawStages(){
-  const ctx=context($('stages'));
-  for(let k=0;k<3;k++){
-    let x=1+k*42;
-    box(ctx,'#784124',x,1,24,26);box(ctx,'#784124',x-1,2,26,24);
-    tile(ctx,x,2,k,true);crop(ctx,x,2,k+1);
-    if(k<2)pixels(ctx,['.....b...','.....bb..','bbbbbbbb.','bbbbbbbbb','bbbbbbbb.','.....bb..','.....b...'],x+29,10);
+function makeRow(key){
+  const isTool=key==='large', item=crops[key], name=isTool?'大花洒':item.name;
+  const div=document.createElement('div');
+  div.className='market-row';
+  const detail=isTool?'以点击的格子为中心，浇灌 3×3 范围':item.price+' 金币/粒 · '+item.days+' 天成熟 · 收获 '+item.value+' 金币';
+  div.innerHTML='<canvas class="pixel" aria-hidden="true"></canvas><div><h3>'+name+
+    '<small></small></h3><p class="detail">'+detail+'</p></div>'+
+    '<button type="button" class="buy"><span>购买</span><canvas class="pixel" aria-hidden="true"></canvas><b></b></button>';
+  drawIcon(div.querySelector('canvas'),key);
+  const button=div.querySelector('button'), coin=button.querySelector('canvas');
+  drawIcon(coin,'coin');
+  button.addEventListener('click',()=>buy(key));
+  $('wares').append(div);
+  rows[key]={div,button,coin,label:button.querySelector('span'),cost:button.querySelector('b'),owned:div.querySelector('small')};
+}
+for(const key of Object.keys(crops)){makeSlot(key);makeRow(key)}
+makeRow('large');
+const quantities=document.querySelectorAll('[data-amount]');
+const costOf=key=>key==='large'?CAN_PRICE:crops[key].price*amount;
+// 没有库存和在田作物、也买不起任何种子时，允许原价退回大花洒。
+function canReturnCan(){
+  return ownsLarge && !Object.keys(crops).some(k=>stock[k]>0 || gold>=crops[k].price)
+    && !cells.some(cell=>cell.kind);
+}
+function syncShop(){
+  $('refund').hidden=!canReturnCan();
+  $('shopGold').textContent=gold;
+  quantities.forEach(el=>el.setAttribute('aria-pressed',String(amount===Number(el.dataset.amount))));
+  for(const [key,r] of Object.entries(rows)){
+    const tool=key==='large', owned=tool && ownsLarge, cost=costOf(key);
+    r.owned.textContent=tool?(owned?'已拥有':'只需购买一次'):'库存 '+stock[key];
+    r.button.disabled=owned;
+    r.button.dataset.short=String(cost>gold && !owned);
+    r.label.textContent=owned?'已购买':'购买';
+    r.coin.hidden=owned;
+    r.cost.textContent=owned?'':cost;
+    r.button.setAttribute('aria-label',owned?'大花洒已购买':
+      '购买'+(tool?'大花洒':amount+' 粒'+crops[key].name+'种子')+'，共 '+cost+' 金币');
   }
 }
-drawStages();
+function syncInventory(){
+  for(const [key,slot] of Object.entries(slots)){
+    slot.button.setAttribute('aria-pressed',String(key===active));
+    slot.button.setAttribute('aria-label',crops[key].name+'种子，剩余 '+stock[key]+' 粒');
+    slot.num.textContent='×'+stock[key];
+  }
+  $('gold').textContent=gold;
+  $('bigLabel').textContent=ownsLarge?'3 × 3':'去购买';
+  $('bigCan').dataset.locked=String(!ownsLarge);
+  $('bigCan').setAttribute('aria-pressed',String(useLarge));
+  $('smallCan').setAttribute('aria-pressed',String(!useLarge));
+  updateHints();
+}
+function receipt(message,error=false){
+  $('receipt').textContent=message;
+  $('receipt').dataset.error=String(error);
+}
+function visitShop(key){
+  if(shop.open)return;
+  amount=1;
+  syncShop();
+  receipt(key==='large'?'大花洒售价 100 金币，购买后自动装备。':
+    key?'请先购买'+crops[key].name+'种子。':'买好种子后，回到农田免费播种。');
+  shop.showModal();
+  shop.scrollTop=0;
+  if(key && rows[key]){
+    rows[key].div.scrollIntoView({block:'nearest'});
+    if(!reduced.matches)rows[key].div.animate([{backgroundColor:'#ffcf64'},{backgroundColor:'transparent'}],{duration:1100});
+  }
+}
+function buy(key){
+  if(!shop.open || (key==='large' && ownsLarge))return;
+  const cost=costOf(key);
+  if(gold<cost){
+    receipt('金币不足，还差 '+(cost-gold)+' 金币。',true);
+    playSound('low');return;
+  }
+  gold-=cost;
+  if(key==='large'){
+    ownsLarge=true;useLarge=true;
+    receipt('已装备大花洒，可在背包中切换。');
+  }else{
+    stock[key]+=amount;active=key;
+    receipt('买入 '+amount+' 粒'+crops[key].name+'种子，已选中。');
+  }
+  syncShop();syncInventory();playSound('harvest');
+}
+quantities.forEach(el=>el.addEventListener('click',()=>{
+  amount=Number(el.dataset.amount);
+  receipt('每次购买 '+amount+' 粒种子，按钮显示总价。');syncShop();
+}));
+$('returnCan').addEventListener('click',()=>{
+  if(!shop.open || !canReturnCan())return;
+  ownsLarge=false;useLarge=false;gold+=CAN_PRICE;
+  syncShop();syncInventory();playSound('on');
+  receipt('已返还 '+CAN_PRICE+' 金币，切换为普通花洒。');
+});
+$('shopBtn').addEventListener('click',()=>visitShop());
+$('closeShop').addEventListener('click',()=>shop.close());
+$('back').addEventListener('click',()=>shop.close());
+shop.addEventListener('close',()=>{hover=-1;render()});
+shop.addEventListener('click',e=>{
+  if(e.target===shop){
+    const r=shop.getBoundingClientRect();
+    if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)shop.close();
+  }
+});
+function equip(large){
+  if(large && !ownsLarge){visitShop('large');return}
+  useLarge=large;syncInventory();render();playSound('on');
+  $('status').textContent=large?'已装备大花洒，浇灌 3 乘 3 区域':'已装备普通花洒，每次浇一格';
+}
+$('smallCan').addEventListener('click',()=>equip(false));
+$('bigCan').addEventListener('click',()=>equip(true));
+
+function updateHints(){
+  const i=hover>=0?hover:selected;
+  const c=cells[i], seed=crops[active], haveSeeds=stock[active]>0;
+  let title,tip;
+  if(c && c.kind){
+    const type=crops[c.kind];
+    if(ripe(c)){
+      title=type.name+'已成熟';tip='点击收获，获得 '+type.value+' 金币';
+    }else{
+      title=type.name+'  '+c.age+' / '+type.days+' 天 · '+(c.watered?'已浇水':'待浇水');
+      tip=useLarge?'点击浇灌周围 3×3 范围':c.watered?'结束今天后长大一天':'点击浇水，过夜后生长';
+    }
+  }else if(c){
+    title=!c.tilled?'点击锄地':haveSeeds?'点击播种'+seed.name:'点击去商店买'+seed.name+'种子';
+    tip=useLarge?'右键可浇灌周围 3×3 范围':!c.tilled?'锄地后再点一次播种':haveSeeds?'消耗 1 粒种子，不扣金币':'每粒 '+seed.price+' 金币';
+  }else if(canReturnCan()){
+    title='没有种子，金币不足';
+    tip='可在商店原价退回大花洒';
+  }else if(useLarge){
+    title='大花洒 · 3×3 范围';
+    tip='点击幼苗，或右键任意格浇水';
+  }else if(!haveSeeds){
+    title='请到商店购买'+seed.name+'种子';
+    tip='点击空地锄地，再点一次播种';
+  }else{
+    title=seed.name+' · '+seed.days+' 天成熟 · 收获 '+seed.value;
+    tip='点击作物浇水，浇水后过夜生长';
+  }
+  $('hintTop').textContent=title;
+  $('hintBottom').textContent=tip;
+}
+
+// 只预先生成一次各个品种的生长图，移动鼠标时直接复用。
+const frames={};
+for(const [key,types] of Object.entries(seedlings)){
+  frames[key]=[...types,icons[key]].map(pic=>{
+    const w=Math.max(...pic.map(row=>row.length)), image=makeCanvas(w,pic.length);
+    pixels(context(image),pic,0,0);
+    return image;
+  });
+}
+function crop(ctx,x,y,cell){
+  const mature=ripe(cell);
+  const pic=frames[cell.kind][cell.age];
+  const factor=Math.min(1,19/pic.width,19/pic.height);
+  const w=Math.round(pic.width*factor),h=Math.round(pic.height*factor);
+  const a=x+Math.floor((TILE-w)/2),b=y+(mature?21:18)-h;
+  box(ctx,'#482612a0',a,b+h-2,w,3);
+  ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(pic,a,b,w,h);
+  if(mature){
+    star(ctx,x+20,y+5);star(ctx,x+3,y+17);
+  }else{
+    const days=crops[cell.kind].days, start=x+Math.floor((24-days*3+1)/2);
+    for(let n=0;n<days;n++){
+      box(ctx,'#4f2b20',start+n*3, y+19, 2,2);
+      box(ctx,n<cell.age?'#d1f16b':n===cell.age && cell.watered?'#85e5ff':'#c98c5c',start+n*3,y+19,2,1);
+    }
+  }
+}
+// 绘制预览和实际浇水共用边界计算，角落不会绕到另一行。
+function reach(index){
+  const radius=useLarge?1:0, col=index%N, row=Math.floor(index/N);
+  const result=[];
+  for(let r=Math.max(0,row-radius);r<=Math.min(N-1,row+radius);r++)
+    for(let c=Math.max(0,col-radius);c<=Math.min(N-1,col+radius);c++)result.push(r*N+c);
+  return result;
+}
 
 function render(){
   const ctx=bc;
@@ -431,7 +840,7 @@ function render(){
   cells.forEach((cell,i)=>{
     const [x,y]=xy(i);
     tile(ctx,x,y,i,cell.tilled);
-    if(cell.stage)crop(ctx,x,y,cell.stage);
+    if(cell.kind)crop(ctx,x,y,cell);
     if(cell.watered) {
       ctx.strokeStyle='#299cf8';ctx.lineWidth=2;ctx.strokeRect(x+1,y+1,22,22);
       ctx.strokeStyle='#94ebff';ctx.lineWidth=1;ctx.strokeRect(x+2.5,y+2.5,19,19);
@@ -440,6 +849,14 @@ function render(){
   const target=hover>=0 ? hover : selected;
   if(target>=0){
     const [x,y]=xy(target);
+    if(useLarge){
+      const zone=reach(target);
+      const [left,top]=xy(zone[0]),[right,bottom]=xy(zone[zone.length-1]);
+      const w=right-left+TILE,h=bottom-top+TILE;
+      box(ctx,'#7edfff32',left,top,w,h);
+      ctx.strokeStyle='#bbf7ff';ctx.lineWidth=1;ctx.setLineDash([3,2]);
+      ctx.strokeRect(left+.5,top+.5,w-1,h-1);ctx.setLineDash([]);
+    }
     box(ctx,'#ffed9e32',x,y,24,24);
     for(const a of [0,1]) for(const b of [0,1]){
       box(ctx,'#fff9d7',x+a*17,y+b*22,7,2);
@@ -450,6 +867,7 @@ function render(){
   fc.imageSmoothingEnabled=false;
   fc.drawImage(board,0,0,field.width,field.height);
   $('day').textContent=day; $('gold').textContent=gold;
+  updateHints();
 }
 
 // 短促的合成音效，无须加载音频文件。
@@ -521,50 +939,65 @@ function animate(now){
 const positionName=i=>'第'+(Math.floor(i/N)+1)+'行第'+(i%N+1)+'列';
 function stateName(c){
   if(!c.tilled)return '空地';
-  if(c.stage===0)return '已锄地，可以播种';
-  if(c.stage===RIPE)return '已成熟，可以收获';
-  return '第'+c.stage+'阶段，'+(c.watered?'已浇水':'未浇水');
+  if(!c.kind)return '已锄地，可以播种';
+  const type=crops[c.kind];
+  if(ripe(c))return type.name+'已成熟，可以收获';
+  return type.name+'生长 '+c.age+' / '+type.days+' 天，'+(c.watered?'已浇水':'未浇水');
 }
-function useCell(i){
-  if(i<0 || i>=cells.length)return;
+function irrigate(i){
+  let count=0, growing=0;
+  for(const j of reach(i)){
+    const c=cells[j];
+    if(!c.kind || ripe(c))continue;
+    growing++;
+    if(c.watered)continue;
+    c.watered=true;count++;
+    feedback(j,['#46c7ff','#a7efff','#fff']);
+  }
+  if(count)playSound('water');
+  const text=count?'已浇水 '+count+' 格':growing?'今天已浇水':'没有需要浇水的作物';
+  if(!count || useLarge)feedback(i,['#66d3ff'],text,'#a4edff');
+  return text;
+}
+function useCell(i,waterOnly=false){
+  if(shop.open || !Number.isInteger(i) || i<0 || i>=cells.length)return;
   const c=cells[i];
   let message='';
-  if(!c.tilled){
+  if(waterOnly){
+    message=irrigate(i);
+  }else if(!c.tilled){
     c.tilled=true;
     playSound('hoe');feedback(i,['#efbf82','#8f4529','#c27a43']);
-  }else if(!c.stage){
-    if(gold<PLANT_COST){
-      message='金币不足';
-      playSound('low');feedback(i,['#e59949'],message,'#ffbd9c');
-    }else{
-      gold-=PLANT_COST;c.stage=1;
-      playSound('seed');feedback(i,['#abde49','#f4e267'],'−10');
-    }
-  }else if(c.stage===RIPE){
-    gold+=HARVEST_VALUE;cells[i]=soil();
-    playSound('harvest');feedback(i,['#ffee83','#ffb627','#fff7c5'],'+30','#ffdf40');
-    message='收获成功';
-  }else if(!c.watered){
-    c.watered=true;
-    playSound('water');feedback(i,['#46c7ff','#a7efff','#fff']);
+  }else if(!c.kind){
+    if(stock[active]===0){visitShop(active);return}
+    stock[active]--;c.kind=active;c.age=0;
+    syncInventory();
+    playSound('seed');feedback(i,['#abde49','#f4e267']);
+    message='种下'+crops[active].name+'，剩余 '+stock[active]+' 粒';
+  }else if(ripe(c)){
+    const type=crops[c.kind];
+    gold+=type.value;cells[i]=soil();
+    playSound('harvest');feedback(i,['#ffee83','#ffb627','#fff7c5'],'+'+type.value,'#ffdf40');
+    message='收获'+type.name+'，获得 '+type.value+' 金币';
   }else{
-    message='今天已浇水';feedback(i,['#66d3ff'],message,'#a4edff');
+    message=irrigate(i);
   }
   $('status').textContent=positionName(i)+'，'+(message||stateName(cells[i]))+'，金币 '+gold;
   render();
 }
 function endDay(){
+  if(shop.open)return;
   day++;
   effects=[];
   for(const [i,c] of cells.entries()){
-    if(c.watered && c.stage>0 && c.stage<RIPE){
-      c.stage++;
-      feedback(i,c.stage===RIPE?['#fff594','#ffbe31']:['#c2eb53','#7fca3d']);
+    if(c.watered && c.kind && !ripe(c)){
+      c.age++;
+      feedback(i,ripe(c)?['#fff594','#ffbe31']:['#c2eb53','#7fca3d']);
     }
     c.watered=false;
   }
   render();playSound('day');
-  $('status').textContent='第 '+day+' 天，金币 '+gold+'，可收获 '+cells.filter(c=>c.stage===RIPE).length+' 格';
+  $('status').textContent='第 '+day+' 天，金币 '+gold+'，可收获 '+cells.filter(ripe).length+' 格';
   if(!reduced.matches){
     $('day').parentNode.animate([{opacity:.4},{opacity:1}],{duration:300});
     $('sleep').classList.add('pressed');
@@ -583,10 +1016,18 @@ function setHover(i){
 field.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')setHover(cellAt(e))});
 field.addEventListener('pointerleave',()=>setHover(-1));
 field.addEventListener('click',e=>{selected=-1;useCell(cellAt(e))});
+field.addEventListener('contextmenu',e=>{
+  const i=cellAt(e);
+  if(useLarge && i>=0){e.preventDefault();useCell(i,true)}
+});
 field.addEventListener('blur',()=>{selected=-1;render()});
 $('sleep').addEventListener('click',endDay);
 document.addEventListener('keydown',e=>{
   if(e.altKey || e.metaKey || e.ctrlKey || e.isComposing)return;
+  if(shop.open){
+    if(e.code==='Space' || e.key===' ')e.preventDefault();
+    return;
+  }
   if(e.code==='Space' || e.key===' '){
     e.preventDefault();
     if(!e.repeat)endDay();
@@ -783,6 +1224,7 @@ function resize(){
   fx.width=fx.height=Math.round(width*1.2*ratio);
   scene();render();
 }
+syncInventory();
 resize();
 new ResizeObserver(resize).observe(document.querySelector('.page'));
 window.addEventListener('resize',resize);
