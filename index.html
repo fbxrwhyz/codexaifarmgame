@@ -20,8 +20,8 @@
   #scenery {position:absolute; inset:0; overflow:hidden; z-index:-1}
   .page {position:relative; overflow-x:clip; isolation:isolate; width:100%; min-height:100vh; min-height:100svh; padding:18px 0 24px; display:grid; place-items:center}
   main {container-type:inline-size; width:min(93vw,116vh,1110px); width:min(93vw,max(735px,116svh),1110px)}
-  header {height:8.2cqw; display:flex; align-items:center; gap:1.55cqw; margin-bottom:2.7cqw}
-  h1 {margin:0 auto 0 0; width:34.5cqw}
+  header {height:8.2cqw; display:flex; align-items:center; gap:1.15cqw; margin-bottom:2.7cqw}
+  h1 {margin:0 auto 0 0; width:30.7cqw; min-width:0}
   #title {width:100%; aspect-ratio:128/32; filter:drop-shadow(0 .43cqw #50753355)}
   button {cursor:pointer; border:0; color:inherit; font:inherit; padding:0; background:none; touch-action:manipulation}
   button:focus-visible, #field:focus-visible {outline:4px solid white; outline-offset:5px}
@@ -29,7 +29,8 @@
     --p:clamp(3px,.38cqw,4.5px);
     --edge:#57351f; --trim:#df964b; --paper:#fff2cd; --shine:#fffde8; --low:#ebbc76;
     position:relative; isolation:isolate;
-    filter:drop-shadow(0 var(--p) #754524) drop-shadow(0 var(--p) #55702955);
+    border-radius:calc(3.4 * var(--p));
+    box-shadow:0 var(--p) #754524, 0 calc(2 * var(--p)) #55702955;
   }
   .frame::before, .frame::after {
     --c:var(--p); --b:calc(var(--c)*2); --a:calc(var(--c)*3);
@@ -45,12 +46,12 @@
   }
   .stat,#audioBtn,#sleep {display:flex; align-items:center; justify-content:center}
   .stat {
-    min-width:15.3cqw; height:6.65cqw; gap:1.2cqw; padding:0 1.9cqw;
+    min-width:15.3cqw; height:6.65cqw; gap:1.2cqw; padding:0 1.3cqw;
     font-size:2.34cqw; font-weight:900; white-space:nowrap;
   }
   .stat b {font:900 3.15cqw/1 "Trebuchet MS",Consolas,monospace; -webkit-text-stroke:.05em}
   .stat canvas {width:4.1cqw; height:4.1cqw}
-  .money {min-width:14.6cqw; gap:1.45cqw}
+  .money {min-width:13.3cqw; gap:1.45cqw}
   #audioBtn {width:6.65cqw; height:6.65cqw; flex-shrink:0}
   #audioBtn canvas {width:3.72cqw; height:3.72cqw}
   .play {display:grid; grid-template-columns:66.2cqw 30.7cqw; grid-template-rows:55.7cqw 8.3cqw; gap:2.2cqw 3.1cqw}
@@ -73,7 +74,7 @@
   h2::after {transform:scaleX(-1)}
   #shopBtn {
     --paper:#ffdb79; --shine:#fff1a4; --low:#eca044;
-    height:6.65cqw; min-width:15cqw; padding:0 1.45cqw; display:flex;
+    height:6.65cqw; min-width:13.35cqw; padding:0 1.15cqw; display:flex;
     align-items:center; justify-content:center; gap:.9cqw; font-size:2.35cqw; font-weight:900;
     white-space:nowrap;
   }
@@ -100,9 +101,6 @@
   #hints {text-align:center; font-size:1.51cqw; line-height:1.52; color:#765034; font-weight:600; white-space:nowrap}
   #hintTop {display:block; color:#57321e; font-size:1.62cqw}
   .guide button:focus-visible,.market button:focus-visible {outline:3px solid #2377ab; outline-offset:1px}
-  .guide button:hover,.market button:hover {filter:brightness(1.04)}
-  .seed-option[aria-pressed=false]:hover {background:#f8deb0}
-  .seed-option:active,.can-option:active,.market button:active {filter:brightness(.95); transform:translateY(1px)}
   .seed-option:disabled,.can-option:disabled {cursor:default}
   dialog {
     padding:0; border:0; background:none; width:min(94vw,570px); max-width:none;
@@ -171,31 +169,22 @@
   #sleep {
     --paper:#ffbd49; --shine:#ffec91; --low:#e88b29;
     gap:1.15cqw; font-size:2.5cqw; font-weight:900;
-    text-shadow:0 .18cqw #ffe281;
+    text-shadow:none;
   }
   #sleep canvas {width:4.55cqw; height:4.55cqw}
   kbd {border:.23cqw solid #9e5c26; border-radius:.6cqw; box-shadow:0 .24cqw #a76623; padding:.2cqw .78cqw; background:#ffebad; color:#75411e; font-weight:700; font-family:inherit; font-size:1.5cqw; line-height:1.45}
-  @media (hover:hover) {
-    button:hover {filter:brightness(1.055) drop-shadow(0 var(--p) #754524) drop-shadow(0 var(--p) #55702955)}
-  }
-  button:active,#sleep.pressed {transform:translateY(var(--p)); filter:drop-shadow(0 var(--p) #55702955)}
   .sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
   @media(max-width:790px) and (orientation:portrait), (max-width:690px) {
     .page {padding:16px 0 26px}
     main {width:min(93vw,570px)}
     header {height:auto; display:grid; grid-template-columns:27cqw 26cqw 1fr 11cqw; row-gap:4cqw; column-gap:2cqw; margin-bottom:3cqw}
-    #audioBtn {grid-column:4; grid-row:1; width:11cqw; height:11cqw}
-    #audioBtn canvas {width:6cqw; height:6cqw}
     .stat {height:11.7cqw; padding:0; font-size:4cqw; gap:1.7cqw}
     .stat b {font-size:4.9cqw}
     .stat canvas {width:7cqw; height:7cqw}
     .play {display:flex; flex-direction:column; gap:4.5cqw}
-    #sleep {position:absolute; right:0; top:17.25cqw; height:11.7cqw; width:43cqw; font-size:4.5cqw; gap:2cqw}
+    #sleep {position:absolute; right:0; height:11.7cqw; width:43cqw; font-size:4.5cqw; gap:2cqw}
     #sleep canvas {height:7.5cqw; width:7.5cqw}
     kbd {display:none}
-    h1 {width:53cqw; grid-column:1/3}
-    #shopBtn {grid-column:3; grid-row:1; height:11cqw; width:26cqw; gap:1.4cqw; font-size:4cqw; justify-self:end}
-    #shopBtn canvas {width:7cqw}
     .guide {padding:4.8cqw 4.5cqw; gap:2.4cqw}
     h2 {font-size:4.4cqw; gap:2.5cqw}
     h2::before,h2::after {width:12cqw; height:2cqw}
@@ -212,6 +201,81 @@
     #hintTop {font-size:3.65cqw}
   }
   main {position:relative}
+  /* 框的投影只画在盒子外，点按文字时不再经过滤镜合成。 */
+  button {appearance:none; -webkit-appearance:none}
+  .guide button, .guide button * {filter:none; text-shadow:none; transform:none; -webkit-text-stroke:0}
+  .seed-option,.can-option {font-weight:700}
+  .guide button:active {border-color:#785129}
+  @media (hover:hover) and (pointer:fine) {
+    button.frame:hover::after {background:#fff7dc}
+    #shopBtn:hover::after, #sleep:hover::after {background:#ffcf66}
+    .seed-option[aria-pressed=false]:hover {background:#f8deb0}
+    .can-option:hover,.market button:not(:disabled):hover {border-color:#70411f}
+  }
+  button.frame:active,#sleep.pressed {box-shadow:0 2px #754524}
+  .market button:not(:disabled):active {box-shadow:inset 0 2px #8c522744}
+  #actions {display:flex; align-items:center; gap:1.15cqw; flex:none}
+  #accountBtn {display:flex; align-items:center; justify-content:center; gap:.8cqw; width:13.35cqw; height:6.65cqw; font-size:2.12cqw; font-weight:900}
+  #accountBtn canvas {width:4.1cqw}
+  #accountBtn[data-mode=saved] {--paper:#e3f3b9; --low:#b8d582}
+  #accountBtn[data-mode=dirty] {--paper:#ffedaf}
+  #accountBtn[data-mode=error] {--paper:#ffd7bb; --low:#e4a56a}
+  #saveDot {position:absolute; width:1.55cqw; height:1.55cqw; right:.2cqw; top:-.15cqw; background:#64b33b; border:.25cqw solid #694221; border-radius:50%}
+  [data-mode=dirty] #saveDot {background:#ffa41b}
+  [data-mode=error] #saveDot {background:#ef523b}
+  #account {width:min(94vw,432px)}
+  #account .market {padding:24px; font-size:15px}
+  #account .market-head {margin-bottom:16px}
+  #account .close-shop {margin-left:auto}
+  #account .market-title {font-size:21px; margin:0}
+  #account .market-title canvas {width:39px; height:39px}
+  #account p {margin:0; line-height:1.65; font-size:14px; font-weight:500; color:#774525; overflow-wrap:anywhere}
+  .access {display:grid; grid-template-columns:1fr 1fr; margin-bottom:14px; border:2px solid #bb854e; border-radius:8px; overflow:hidden; background:#f4dbac}
+  .access button {height:40px; color:#80532d; font-size:16px}
+  .access [aria-pressed=true] {background:#d3ec93; color:#385324; box-shadow:inset 0 -3px #a1c856}
+  #credentials label {display:block; font-size:14px; margin-bottom:12px}
+  #credentials input {
+    display:block; width:100%; min-width:0; padding:9px 12px; margin-top:5px;
+    background:#fffaf0; color:#502e19; border:2px solid #d1a36a; border-radius:7px;
+    font-weight:500; font-family:inherit; font-size:16px; line-height:1.4;
+    user-select:text; -webkit-user-select:text;
+  }
+  #credentials input:focus {outline:2px solid #6b903b; outline-offset:1px}
+  #credentials input::placeholder {color:#97775d}
+  .wide {width:100%; min-height:43px; padding:8px 10px; margin-top:12px; font-size:16px}
+  .secondary {border:2px solid #ae733a; border-radius:7px; background:#ffe1a1; box-shadow:0 2px #9f6634}
+  #account button:disabled {opacity:.62; cursor:wait}
+  #account .footnote {font-size:13px; color:#835937; margin:14px 0 0}
+  #account .summary {background:#f6dfae; border-radius:8px; padding:12px; margin-bottom:12px}
+  #account .summary strong {display:block; font-size:18px; color:#4a6224; overflow-wrap:anywhere; margin-bottom:5px}
+  .reset-row {display:flex; justify-content:center; border-top:2px dashed #d9ac6a; padding-top:12px; margin-top:18px}
+  .reset-row button, #account .danger {color:#9e361e}
+  .reset-row button {min-height:32px; padding:3px 12px}
+  #account .danger {background:#ffd8ae; border-color:#b56441}
+  #account #accountMsg {margin:12px 0 0; font-weight:700; color:#9e361e}
+  #account #accountMsg:empty {display:none}
+  #notice {
+    position:fixed; left:50%; bottom:max(18px,env(safe-area-inset-bottom)); z-index:3;
+    transform:translateX(-50%); pointer-events:none; width:max-content; max-width:92vw;
+    border:3px solid #633b20; border-radius:9px; background:#fff3c8; padding:10px 17px;
+    font-size:15px; font-weight:800; text-align:center; box-shadow:0 3px #784627;
+  }
+  #notice:empty {display:none}
+  @media(max-width:790px) and (orientation:portrait), (max-width:690px) {
+    h1 {width:40cqw; grid-column:1/3; grid-row:1}
+    header {grid-template-rows:11.7cqw 11.7cqw}
+    #actions {grid-row:1; grid-column:1/-1; justify-self:end; gap:1.7cqw}
+    #accountBtn,#shopBtn {height:11.7cqw; width:21.2cqw; font-size:3.75cqw; gap:1cqw; padding:0}
+    #actions canvas {width:6.8cqw}
+    #actions #audioBtn {width:11.7cqw; height:11.7cqw}
+    #actions #audioBtn canvas {width:6.1cqw}
+    #saveDot {width:3cqw; height:3cqw; top:-.35cqw; border-width:1.5px}
+    .stat {grid-row:2}
+    #sleep {top:15.7cqw}
+    #account .market {padding:19px}
+    #account .market-title {font-size:19px}
+    #notice {font-size:14px}
+  }
 </style>
 </head>
 <body>
@@ -230,8 +294,13 @@
       <div class="frame stat money" aria-label="金币">
         <canvas class="pixel" data-icon="coin" aria-hidden="true"></canvas><b id="gold">50</b>
       </div>
-      <button type="button" class="frame" id="shopBtn" aria-haspopup="dialog"><canvas class="pixel" data-icon="shop" aria-hidden="true"></canvas>商店</button>
-      <button type="button" class="frame" id="audioBtn" aria-label="音效" aria-pressed="true" title="关闭音效"><canvas class="pixel" data-icon="speaker" aria-hidden="true"></canvas></button>
+      <div id="actions">
+        <button type="button" class="frame" id="shopBtn" aria-haspopup="dialog"><canvas class="pixel" data-icon="shop" aria-hidden="true"></canvas>商店</button>
+        <button type="button" class="frame" id="accountBtn" aria-haspopup="dialog" title="登录、注册或重新开局">
+          <canvas class="pixel" data-icon="farmer" aria-hidden="true"></canvas><span id="accountLabel">账号</span><span id="saveDot" hidden></span>
+        </button>
+        <button type="button" class="frame" id="audioBtn" aria-label="音效" aria-pressed="true" title="关闭音效"><canvas class="pixel" data-icon="speaker" aria-hidden="true"></canvas></button>
+      </div>
     </header>
     <div class="play">
       <div id="plot">
@@ -286,6 +355,48 @@
     </div>
   </section>
 </dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+<dialog id="account" aria-labelledby="accountTitle">
+  <section class="market">
+    <div class="market-head">
+      <h3 class="market-title"><canvas class="pixel" data-icon="farmer" aria-hidden="true"></canvas><span id="accountTitle">农场账号</span></h3>
+      <button type="button" class="close-shop" id="closeAccount" aria-label="返回农田">×</button>
+    </div>
+    <section id="authView">
+      <div class="access" role="group" aria-label="账号操作">
+        <button type="button" id="loginTab" aria-pressed="true">登录</button>
+        <button type="button" id="signupTab" aria-pressed="false">注册</button>
+      </div>
+      <form id="credentials" method="dialog">
+        <label>用户名<input id="playerName" type="text" maxlength="32" autocomplete="username" placeholder="输入用户名" required></label>
+        <label>密码<input id="playerPass" type="password" autocomplete="current-password" maxlength="128" placeholder="输入游戏密码" required></label>
+        <label id="repeatLabel" hidden>确认密码<input id="playerRepeat" type="password" maxlength="128" autocomplete="new-password" placeholder="再输入一次密码"></label>
+        <p id="authHint">登录后自动读取上次保存的进度。</p>
+        <button type="submit" id="submitAccount" class="leave wide">登录并继续</button>
+      </form>
+      <p class="footnote">账号和存档只在当前浏览器的这个网址可用。清除站点数据会删除存档。请使用专用密码，忘记后无法找回。</p>
+    </section>
+    <section id="signedView" hidden>
+      <div class="summary">
+        <strong id="who"></strong>
+        <p id="currentFarm"></p>
+        <p id="lastSave"></p>
+      </div>
+      <p id="saveHint"></p>
+      <button type="button" class="leave wide" id="saveNow">保存进度</button>
+      <button type="button" class="secondary wide" id="exitAccount">退出登录</button>
+      <p class="footnote">手机关闭网页时可能没有提示。请先保存，或在下次登录时选择是否保留临时进度。</p>
+    </section>
+    <section id="askView" hidden>
+      <p id="question"></p>
+      <button type="button" id="yesChoice" class="wide leave"></button>
+      <button type="button" id="noChoice" class="wide secondary danger"></button>
+      <button type="button" id="cancelChoice" class="wide secondary">取消</button>
+    </section>
+    <p id="accountMsg" role="alert"></p>
+    <div class="reset-row" id="restartRow"><button type="button" id="restart">结束本局，重新开始</button></div>
+  </section>
+</dialog>
 <script>
 'use strict';
 (() => {
@@ -315,6 +426,15 @@ function pixels(ctx,rows,x,y,colors=palette){
   }));
 }
 const icons={
+  farmer:[
+    '.....########.....','....#tYttttYB#....','...#tYtYtYtYBB#...',
+    '...#BBBBBBBBbb#...','...#RRRRRRRRpp#...','.##bbbbbbbbbbbb##.',
+    '#tttttttttttttttB#','#BBBBBBBBBBBBBbbb#','.###hhhhhhhhhh###.',
+    '...#hhttttttbh#...','..#tbt##tt##tbB#..','..#tBt##tt##tBB#..',
+    '...#tPPttttPPB#...','....#tttbbttB#....','....##BBBBBB##....',
+    '...#ld######dl#...','..#lldcCCCCcdll#..','..#GdYuccccuYdG#..',
+    '..#GducAAAAcudG#..','...############...'
+  ],
   carrot:[
     '.................ddd....',
     '................dGlGd...',
@@ -633,7 +753,7 @@ function makeSlot(key){
   button.title=item.name+'种子 · '+item.days+' 天成熟 · 收获 '+item.value+' 金币';
   drawIcon(button.querySelector('canvas'),key);
   button.addEventListener('click',()=>{
-    active=key;syncInventory();playSound('on');
+    active=key;syncInventory();playSound('on');trackChange();
     $('status').textContent='已选择'+item.name+'种子，库存 '+stock[key]+' 粒';
   });
   $('seeds').append(button);
@@ -724,7 +844,7 @@ function buy(key){
     stock[key]+=amount;active=key;
     receipt('买入 '+amount+' 粒'+crops[key].name+'种子，已选中。');
   }
-  syncShop();syncInventory();playSound('harvest');
+  syncShop();syncInventory();playSound('harvest');trackChange();
 }
 quantities.forEach(el=>el.addEventListener('click',()=>{
   amount=Number(el.dataset.amount);
@@ -733,7 +853,7 @@ quantities.forEach(el=>el.addEventListener('click',()=>{
 $('returnCan').addEventListener('click',()=>{
   if(!shop.open || !canReturnCan())return;
   ownsLarge=false;useLarge=false;gold+=CAN_PRICE;
-  syncShop();syncInventory();playSound('on');
+  syncShop();syncInventory();playSound('on');trackChange();
   receipt('已返还 '+CAN_PRICE+' 金币，切换为普通花洒。');
 });
 $('shopBtn').addEventListener('click',()=>visitShop());
@@ -748,7 +868,7 @@ shop.addEventListener('click',e=>{
 });
 function equip(large){
   if(large && !ownsLarge){visitShop('large');return}
-  useLarge=large;syncInventory();render();playSound('on');
+  useLarge=large;syncInventory();render();trackChange();playSound('on');
   $('status').textContent=large?'已装备大花洒，浇灌 3 乘 3 区域':'已装备普通花洒，每次浇一格';
 }
 $('smallCan').addEventListener('click',()=>equip(false));
@@ -960,7 +1080,7 @@ function irrigate(i){
   return text;
 }
 function useCell(i,waterOnly=false){
-  if(shop.open || !Number.isInteger(i) || i<0 || i>=cells.length)return;
+  if(shop.open || account.open || !Number.isInteger(i) || i<0 || i>=cells.length)return;
   const c=cells[i];
   let message='';
   if(waterOnly){
@@ -983,10 +1103,10 @@ function useCell(i,waterOnly=false){
     message=irrigate(i);
   }
   $('status').textContent=positionName(i)+'，'+(message||stateName(cells[i]))+'，金币 '+gold;
-  render();
+  render();trackChange();
 }
 function endDay(){
-  if(shop.open)return;
+  if(shop.open || account.open)return;
   day++;
   effects=[];
   for(const [i,c] of cells.entries()){
@@ -996,7 +1116,7 @@ function endDay(){
     }
     c.watered=false;
   }
-  render();playSound('day');
+  render();trackChange();playSound('day');
   $('status').textContent='第 '+day+' 天，金币 '+gold+'，可收获 '+cells.filter(ripe).length+' 格';
   if(!reduced.matches){
     $('day').parentNode.animate([{opacity:.4},{opacity:1}],{duration:300});
@@ -1023,7 +1143,7 @@ field.addEventListener('contextmenu',e=>{
 field.addEventListener('blur',()=>{selected=-1;render()});
 $('sleep').addEventListener('click',endDay);
 document.addEventListener('keydown',e=>{
-  if(e.altKey || e.metaKey || e.ctrlKey || e.isComposing)return;
+  if(e.altKey || e.metaKey || e.ctrlKey || e.isComposing || account.open)return;
   if(shop.open){
     if(e.code==='Space' || e.key===' ')e.preventDefault();
     return;
@@ -1049,6 +1169,313 @@ document.addEventListener('keydown',e=>{
   hover=-1;
   $('status').textContent=positionName(selected)+'，'+stateName(cells[selected]);
   render();
+});
+
+// 账号仅在本站点的本机浏览器中使用。密码用于派生密钥，不写入存储。
+// 每个账号分别保存已确认的存档和临时进度，避免突然关页时覆盖旧存档。
+const account=$('account');
+const snapshot=()=>JSON.stringify({day,gold,active,stock,ownsLarge,useLarge,cells});
+const freshGame=snapshot();
+let player=null, waiting=false, creating=false, choice=null, noticeTimer, leaveCheck;
+const errorText='无法写入存档。请检查浏览器的站点存储权限和剩余空间。';
+function notice(text){
+  $('notice').textContent=text;
+  clearTimeout(noticeTimer);
+  noticeTimer=setTimeout(()=>{$('notice').textContent=''},3400);
+}
+function decodeGame(text){
+  const s=JSON.parse(text);
+  const natural=n=>Number.isSafeInteger(n) && n>=0;
+  const validKind=k=>typeof k==='string' && Object.prototype.hasOwnProperty.call(crops,k);
+  if(!s || !natural(s.day) || s.day<1 || !natural(s.gold) || !validKind(s.active) ||
+      !s.stock || !Object.keys(crops).every(k=>natural(s.stock[k])) ||
+      typeof s.ownsLarge!=='boolean' || typeof s.useLarge!=='boolean' || (s.useLarge && !s.ownsLarge) ||
+      !Array.isArray(s.cells) || s.cells.length!==N*N ||
+      !s.cells.every(c=>c && typeof c.tilled==='boolean' && typeof c.watered==='boolean'
+        && natural(c.age) && (c.kind===null ? c.age===0 && !c.watered
+          : c.tilled && validKind(c.kind) && c.age<=crops[c.kind].days && !(c.watered && ripe(c))))) {
+    throw new Error('存档格式无效，未更改游戏。');
+  }
+  return s;
+}
+function restore(text){
+  const s=decodeGame(text);
+  day=s.day;gold=s.gold;active=s.active;ownsLarge=s.ownsLarge;useLarge=s.useLarge;
+  for(const key of Object.keys(crops))stock[key]=s.stock[key];
+  cells.splice(0,cells.length,...s.cells);
+  selected=hover=-1;amount=1;effects=[];
+  ec.setTransform(1,0,0,1,0,0);ec.clearRect(0,0,fx.width,fx.height);
+  syncInventory();syncShop();render();
+}
+const encode=text=>new TextEncoder().encode(text);
+const pack=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes)));
+const unpack=base64=>Uint8Array.from(atob(base64),ch=>ch.charCodeAt(0));
+const randomBytes=n=>window.crypto.getRandomValues(new Uint8Array(n));
+function storageID(name){
+  const dir=location.pathname.replace(/index\.html$/i,'');
+  return 'block-farm:v1:'+encodeURIComponent(dir)+':'+encodeURIComponent(name);
+}
+async function derive(password,salt){
+  const subtle=window.crypto.subtle;
+  const material=await subtle.importKey('raw',encode(password),'PBKDF2',false,['deriveKey']);
+  return subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},
+    material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function seal(user,text,time){
+  const iv=randomBytes(12);
+  const data=encode(JSON.stringify({text,time}));
+  const encrypted=await window.crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:encode(user.id)},user.key,data);
+  return {iv:pack(iv),data:pack(encrypted)};
+}
+async function unseal(user,block){
+  const plain=await window.crypto.subtle.decrypt(
+    {name:'AES-GCM',iv:unpack(block.iv),additionalData:encode(user.id)},user.key,unpack(block.data));
+  const result=JSON.parse(new TextDecoder().decode(plain));
+  decodeGame(result.text);
+  if(!Number.isSafeInteger(result.time))throw new Error('时间无效');
+  return result;
+}
+function readRecord(id){
+  try{return window.localStorage.getItem(id)}
+  catch{throw new Error('无法读取本机存档。请允许浏览器保存站点数据。')}
+}
+function writeRecord(user,record){
+  // 防止旧标签页在另一个页面已保存后覆盖新进度。
+  if(readRecord(user.id)!==user.raw)throw new Error('其他页面已修改此存档。为避免覆盖，请退出后重新登录。');
+  const raw=JSON.stringify(record);
+  try{window.localStorage.setItem(user.id,raw)}
+  catch{throw new Error(errorText)}
+  user.raw=raw;user.record=record;
+}
+function syncAccount(){
+  const changed=!!player && (player.last!==player.saved || !!player.error);
+  $('accountLabel').textContent=player?'存档':'账号';
+  $('saveDot').hidden=!player;
+  $('accountBtn').dataset.mode=!player?'guest':player.error?'error':changed?'dirty':'saved';
+  $('accountBtn').title=!player?'登录、注册或重新开局':player.name+
+    (player.error?' · 存档异常':changed?' · 有未保存进度':' · 已保存');
+  if(changed)window.addEventListener('beforeunload',warnLeave);
+  else window.removeEventListener('beforeunload',warnLeave);
+}
+function warnLeave(event){
+  event.preventDefault();
+  event.returnValue=true;
+  // 浏览器只允许通用确认框。选择留在页面后，再提供游戏内的保存选项。
+  clearTimeout(leaveCheck);
+  leaveCheck=setTimeout(()=>{
+    if(document.hidden || !player || waiting || player.last===player.saved || account.open)return;
+    if(shop.open)shop.close();
+    openAccount();askExit();
+  },120);
+}
+window.addEventListener('pagehide',()=>clearTimeout(leaveCheck));
+function trackChange(retry=false){
+  const user=player;
+  if(!user)return;
+  const text=snapshot();
+  if(!retry && user.last===text)return;
+  const stamp=++user.seq;
+  user.last=text;
+  syncAccount();
+  // 立即加密，较早完成或较晚返回的旧任务都不能回写新的存档。
+  async function writeDraft(){
+    const draft=text===user.saved?null:await seal(user,text,Date.now());
+    if(player!==user || stamp!==user.seq)return;
+    writeRecord(user,{...user.record,draft});
+    user.error='';
+    syncAccount();
+  }
+  writeDraft().catch(e=>{
+    if(player!==user || stamp!==user.seq)return;
+    if(!user.error)notice(e.message);
+    user.error=e.message;
+    syncAccount();
+  });
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden && player && player.error)trackChange(true);
+});
+async function commit(user,text){
+  const time=Date.now(), saved=await seal(user,text,time);
+  // 单次写入同时更新存档和清除草稿，写入失败时保留原记录。
+  writeRecord(user,{v:1,salt:user.record.salt,saved,draft:null});
+  user.seq++;user.saved=user.last=text;user.time=time;user.error='';
+}
+async function authenticate(name,password,register){
+  if(!window.crypto || !window.crypto.subtle){
+    throw new Error('此浏览器未启用网页加密。请使用 HTTPS 网页或支持本地加密的浏览器。');
+  }
+  const id=storageID(name),raw=readRecord(id);
+  if(register && raw!==null)throw new Error('此用户名已经注册，请登录或换一个名字。');
+  if(!register && raw===null)throw new Error('本浏览器没有这个账号，请核对用户名或先注册。');
+  let record;
+  try{
+    record=register?{v:1,salt:pack(randomBytes(16))}:JSON.parse(raw);
+    if(record.v!==1 || unpack(record.salt).length!==16)throw new Error();
+  }catch{throw new Error('账号数据无法读取，原存档已保留。')}
+  const key=await derive(password,unpack(record.salt));
+  const user={id,name,key,raw,record,seq:0,error:''};
+  if(register){
+    await commit(user,snapshot());
+  }else{
+    try{
+      const result=await unseal(user,record.saved);
+      user.saved=user.last=result.text;user.time=result.time;
+    }catch{throw new Error('密码错误或存档无法读取，请重试。')}
+  }
+  return user;
+}
+
+function wipePasswords(){
+  $('playerPass').value='';$('playerRepeat').value='';
+}
+function showPage(view,title){
+  for(const id of ['authView','signedView','askView'])$(id).hidden=view!==id;
+  $('restartRow').hidden=view==='askView';
+  $('accountTitle').textContent=title;
+  $('accountMsg').textContent='';
+  account.scrollTop=0;
+}
+function setAuth(register){
+  creating=register;wipePasswords();
+  $('loginTab').setAttribute('aria-pressed',String(!register));
+  $('signupTab').setAttribute('aria-pressed',String(register));
+  $('playerPass').autocomplete=register?'new-password':'current-password';
+  $('repeatLabel').hidden=!register;
+  $('playerRepeat').required=register;
+  $('authHint').textContent=register?'注册时会保存当前农场，之后可登录续玩。':'登录后自动读取上次保存的进度。';
+  $('submitAccount').textContent=register?'注册并保存本局':'登录并继续';
+  $('accountMsg').textContent='';
+}
+const stampLabel=ms=>new Date(ms).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+function accountHome(){
+  choice=null;
+  if(!player){
+    showPage('authView','农场账号');
+    setAuth(false);
+  }else{
+    showPage('signedView','我的存档');
+    $('who').textContent=player.name;
+    $('currentFarm').textContent='第 '+day+' 天 · '+gold+' 金币 · '+cells.filter(c=>c.kind).length+' 格作物';
+    $('lastSave').textContent='上次保存于 '+stampLabel(player.time)+'，第 '+decodeGame(player.saved).day+' 天';
+    $('saveHint').textContent=player.last===player.saved?'当前进度已保存。':'本局有新进度，保存后可从这里继续。';
+    $('accountMsg').textContent=player.error;
+  }
+}
+function openAccount(){
+  hover=-1;selected=-1;render();accountHome();
+  if(!account.open)account.showModal();
+}
+function dismiss(){
+  wipePasswords();choice=null;
+  account.close();
+}
+function ask(title,message,yes,accept,no='',reject=null){
+  showPage('askView',title);
+  $('question').textContent=message;
+  $('yesChoice').textContent=yes;
+  $('noChoice').hidden=!reject;
+  $('noChoice').textContent=no;
+  choice={accept,reject};
+  $('cancelChoice').focus({preventScroll:true});
+}
+async function runAccount(action){
+  if(waiting || !action)return;
+  waiting=true;
+  $('accountMsg').textContent='';
+  const controls=account.querySelectorAll('input,button');
+  controls.forEach(c=>c.disabled=true);
+  try{await action()}
+  catch(err){
+    $('accountMsg').textContent=err instanceof Error?err.message:'操作未完成，请重试。';
+  }finally{
+    waiting=false;
+    controls.forEach(c=>c.disabled=false);
+    if(choice && account.open)$('cancelChoice').focus({preventScroll:true});
+  }
+}
+function enterGame(user,message){
+  player=user;
+  restore(user.saved);
+  syncAccount();
+  dismiss();
+  notice(message+' · 第 '+day+' 天');
+}
+async function resumeUser(user){
+  if(readRecord(user.id)!==user.raw)throw new Error('存档已在其他页面更改，请重新登录。');
+  if(!user.record.draft){enterGame(user,'登录成功');return}
+  let pending;
+  try{pending=await unseal(user,user.record.draft)}catch{
+    ask('临时进度损坏','临时进度无法读取。是否丢弃它并读取上一次正式存档？',
+      '读取正式存档',()=>{writeRecord(user,{...user.record,draft:null});enterGame(user,'已读取存档')});
+    return;
+  }
+  const earlier=decodeGame(user.saved), newer=decodeGame(pending.text);
+  ask('保留上次的进度吗？',
+    '上次离开时还有临时进度（第 '+newer.day+' 天，'+newer.gold+' 金币，'+stampLabel(pending.time)+'）。正式存档在第 '+earlier.day+' 天，有 '+earlier.gold+' 金币。',
+    '保存临时进度并继续',async()=>{await commit(user,pending.text);enterGame(user,'已恢复并保存')},
+    '放弃临时进度，读取原存档',()=>{writeRecord(user,{...user.record,draft:null});enterGame(user,'已读取原存档')});
+}
+$('credentials').addEventListener('submit',event=>{
+  event.preventDefault();
+  if(waiting || player || !account.open)return;
+  const name=$('playerName').value.trim().normalize('NFC'),password=$('playerPass').value;
+  if(!name || !password){$('accountMsg').textContent='请输入用户名和密码。';return}
+  if(creating && password!==$('playerRepeat').value){$('accountMsg').textContent='两次输入的密码不一致。';return}
+  const register=creating;
+  wipePasswords();
+  runAccount(async()=>{
+    const user=await authenticate(name,password,register);
+    if(register){enterGame(user,'注册成功，农场已保存');return}
+    if(snapshot()!==freshGame){
+      ask('切换到账号农场？','登录后会替换当前游客进度。要保留游客农场，可以先取消并为它注册新账号。',
+        '继续登录',()=>resumeUser(user));
+    }else await resumeUser(user);
+  });
+});
+async function saveCurrent(){
+  await commit(player,snapshot());
+  syncAccount();
+}
+function endSession(message){
+  player.seq++;player=null;
+  restore(freshGame);syncAccount();
+  $('playerName').value='';
+  dismiss();notice(message);
+}
+function askExit(){
+  ask('退出前保存进度吗？','保存后，下次登录将从第 '+day+' 天继续。不保存则保留上一次正式存档。',
+    '保存并退出',async()=>{await saveCurrent();endSession('已保存并退出登录')},
+    '不保存退出',()=>{
+      // 放弃本标签页的进度，不删除其他标签页的较新存档。
+      if(player.record.draft && readRecord(player.id)===player.raw)writeRecord(player,{...player.record,draft:null});
+      endSession('已退出，未更改正式存档');
+    });
+}
+function askRestart(){
+  ask('确认重新开局？','将回到第 1 天、50 金币、空农田和普通花洒，清空种子和已购道具。'+
+    (player?'这会覆盖当前账号的原存档，账号仍可使用。':'本局游客进度将被清空。'),
+    '确认从第 1 天开始',async()=>{
+      if(player)await commit(player,freshGame);
+      restore(freshGame);syncAccount();dismiss();notice('新农场已开局 · 第 1 天');
+    });
+}
+$('accountBtn').addEventListener('click',openAccount);
+$('closeAccount').addEventListener('click',dismiss);
+$('loginTab').addEventListener('click',()=>setAuth(false));
+$('signupTab').addEventListener('click',()=>setAuth(true));
+$('saveNow').addEventListener('click',()=>runAccount(async()=>{
+  await saveCurrent();dismiss();notice('已保存 · 第 '+day+' 天');
+}));
+$('exitAccount').addEventListener('click',askExit);
+$('restart').addEventListener('click',askRestart);
+$('yesChoice').addEventListener('click',()=>runAccount(choice?.accept));
+$('noChoice').addEventListener('click',()=>runAccount(choice?.reject));
+$('cancelChoice').addEventListener('click',accountHome);
+account.addEventListener('cancel',event=>{
+  event.preventDefault();
+  if(waiting)return;
+  if(choice)accountHome();else dismiss();
 });
 
 // 草地、树木和栅栏只在窗口尺寸改变时重画，鸡使用独立的透明图层。
@@ -1225,6 +1652,7 @@ function resize(){
   scene();render();
 }
 syncInventory();
+syncAccount();
 resize();
 new ResizeObserver(resize).observe(document.querySelector('.page'));
 window.addEventListener('resize',resize);
